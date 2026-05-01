@@ -1,0 +1,130 @@
+{% extends 'myapp/base.html' %}
+{% block title %}Order Report — Boba Shop{% endblock %}
+{% block content %}
+<h1>Order Report</h1>
+
+<div class="card">
+  <h2>Filters</h2>
+  <form method="get">
+    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap:1rem; margin-bottom:1rem;">
+      <div class="form-group">
+        <label for="start_date">Start Date</label>
+        <input type="date" name="start_date" id="start_date" value="{{ start_date }}">
+      </div>
+      <div class="form-group">
+        <label for="end_date">End Date</label>
+        <input type="date" name="end_date" id="end_date" value="{{ end_date }}">
+      </div>
+      <div class="form-group">
+        <label for="category">Category</label>
+        <!-- Dynamically populated from DB -->
+        <select name="category" id="category">
+          <option value="">All Categories</option>
+          {% for cat in categories %}
+          <option value="{{ cat.pk }}" {% if selected_category == cat.pk|stringformat:"s" %}selected{% endif %}>
+            {{ cat.name }}
+          </option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="status">Status</label>
+        <select name="status" id="status">
+          <option value="">All Statuses</option>
+          {% for val, label in statuses %}
+          <option value="{{ val }}" {% if selected_status == val %}selected{% endif %}>{{ label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+    <button type="submit" class="btn btn-primary">Generate Report</button>
+    <a href="{% url 'report' %}" class="btn btn-secondary" style="margin-left:0.5rem;">Clear</a>
+  </form>
+</div>
+
+{% if filters_applied %}
+  {% if stats.total_orders %}
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-value">{{ stats.total_orders }}</div>
+      <div class="stat-label">Total Orders</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">${{ stats.total_revenue|floatformat:2 }}</div>
+      <div class="stat-label">Total Revenue</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">${{ stats.avg_order_value|floatformat:2 }}</div>
+      <div class="stat-label">Avg Order Value</div>
+    </div>
+  </div>
+
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1.5rem;">
+    <div class="card">
+      <h2>Top Drinks</h2>
+      <table>
+        <thead><tr><th>Drink</th><th>Category</th><th>Orders</th></tr></thead>
+        <tbody>
+          {% for d in top_drinks %}
+          <tr>
+            <td>{{ d.name }}</td>
+            <td>{{ d.category.name }}</td>
+            <td>{{ d.order_count }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h2>Top Toppings</h2>
+      <table>
+        <thead><tr><th>Topping</th><th>Orders</th></tr></thead>
+        <tbody>
+          {% for t in top_toppings %}
+          <tr><td>{{ t.name }}</td><td>{{ t.order_count }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <h2>Matching Orders ({{ stats.total_orders }})</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Customer</th>
+        <th>Date</th>
+        <th>Drinks</th>
+        <th>Total</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for order in orders %}
+      <tr>
+        <td>{{ order.pk }}</td>
+        <td>{{ order.customer.name }}</td>
+        <td>{{ order.order_date|date:"Y-m-d H:i" }}</td>
+        <td>
+          {% for item in order.items.all %}
+            {{ item.quantity }}x {{ item.drink.name }}
+            ({{ item.sugar_level }} sugar, {{ item.get_ice_level_display }}
+            {% if item.toppings.exists %}+ {{ item.toppings.all|join:", " }}{% endif %})
+            {% if not forloop.last %}<br>{% endif %}
+          {% endfor %}
+        </td>
+        <td>${{ order.total_price }}</td>
+        <td><span class="status-{{ order.status }}">{{ order.get_status_display }}</span></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  {% else %}
+  <div class="card" style="text-align:center; color:#6b7280;">
+    No orders match the selected filters.
+  </div>
+  {% endif %}
+{% endif %}
+{% endblock %}

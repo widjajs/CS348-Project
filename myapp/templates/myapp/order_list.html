@@ -1,0 +1,48 @@
+{% extends 'myapp/base.html' %}
+{% block title %}Orders — Boba Shop{% endblock %}
+{% block content %}
+<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+  <h1>Orders</h1>
+  <a href="{% url 'order_create' %}" class="btn btn-primary">+ New Order</a>
+</div>
+
+{% if orders %}
+<table>
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Customer</th>
+      <th>Date</th>
+      <th>Items</th>
+      <th>Total</th>
+      <th>Status</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for order in orders %}
+    <tr>
+      <td>{{ order.pk }}</td>
+      <td>{{ order.customer.name }}</td>
+      <td>{{ order.order_date|date:"Y-m-d H:i" }}</td>
+      <td>
+        {% for item in order.items.all %}
+          {{ item.quantity }}x {{ item.drink.name }}{% if not forloop.last %}, {% endif %}
+        {% endfor %}
+      </td>
+      <td>${{ order.total_price }}</td>
+      <td><span class="status-{{ order.status }}">{{ order.get_status_display }}</span></td>
+      <td>
+        <a href="{% url 'order_edit' order.pk %}" class="btn btn-secondary btn-sm">Edit</a>
+        <a href="{% url 'order_delete' order.pk %}" class="btn btn-danger btn-sm">Delete</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<div class="card" style="text-align:center; color:#6b7280;">
+  No orders yet. <a href="{% url 'order_create' %}">Create the first one.</a>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends 'myapp/base.html' %}
+{% block title %}Delete Order #{{ order.pk }} — Boba Shop{% endblock %}
+{% block content %}
+<h1>Delete Order #{{ order.pk }}?</h1>
+<div class="card">
+  <p>Are you sure you want to delete this order?</p>
+  <br>
+  <p><strong>Customer:</strong> {{ order.customer.name }}</p>
+  <p><strong>Date:</strong> {{ order.order_date|date:"Y-m-d H:i" }}</p>
+  <p><strong>Total:</strong> ${{ order.total_price }}</p>
+  <p><strong>Status:</strong> {{ order.get_status_display }}</p>
+  <br>
+  <p style="color:#dc2626;">This will also delete all {{ order.items.count }} item(s) in this order.</p>
+</div>
+<form method="post" style="display:flex; gap:1rem; margin-top:1rem;">
+  {% csrf_token %}
+  <button type="submit" class="btn btn-danger">Yes, Delete</button>
+  <a href="{% url 'order_list' %}" class="btn btn-secondary">Cancel</a>
+</form>
+{% endblock %}

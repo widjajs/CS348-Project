@@ -1,0 +1,44 @@
+# Files in this list are NOT uploaded when running `gcloud app deploy`.
+# Mirrors a typical Python .gitignore plus a few App-Engine-specifics.
+
+.gcloudignore
+.git
+.gitignore
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Local SQLite DB — Cloud SQL is the production database.
+db.sqlite3
+db.sqlite3-journal
+
+# Local secrets (real app.yaml IS uploaded; .env is not).
+.env
+.env.*
+!.env.example
+
+# Editor / OS
+.idea/
+.vscode/
+.DS_Store
+.claude/
+
+# Local gcloud SDK install or other GCP tooling — never deploy this.
+gcp/
+google-cloud-sdk/
+cloud-sql-proxy
+cloud_sql_proxy
+
+# Project artifacts that don't belong in the deployed bundle.
+*.pdf
+DEPLOYMENT.md
+AI_USAGE.md
+DATABASE_DESIGN.md

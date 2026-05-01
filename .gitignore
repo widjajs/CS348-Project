@@ -1,0 +1,94 @@
+# ---- Python bytecode / runtime ----
+*.pyc
+*.pyo
+*.pyd
+__pycache__/
+.Python
+
+# ---- Virtual environments ----
+venv/
+.venv/
+env/
+ENV/
+
+# ---- Packaging / build artifacts ----
+*.egg
+*.egg-info/
+dist/
+build/
+pip-log.txt
+pip-delete-this-directory.txt
+
+# ---- Test / coverage / lint caches ----
+.pytest_cache/
+.tox/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# ---- Django ----
+# Local SQLite DB and its journal/WAL sidecar files.
+db.sqlite3
+db.sqlite3-journal
+db.sqlite3-wal
+db.sqlite3-shm
+# collectstatic output (regenerated before each deploy).
+static/
+# User-uploaded media in dev.
+media/
+# Per-developer local overrides, if used.
+local_settings.py
+*.log
+
+# ---- Secrets / environment ----
+# .env files for any environment (dev, cloud, prod, test).
+# Keep an .env.example template tracked so collaborators know the shape.
+.env
+.env.*
+!.env.example
+
+# Real app.yaml contains DB_PASSWORD / SECRET_KEY — keep it local.
+# Track app.yaml.example instead if you need a template.
+app.yaml
+
+# Service-account / private-key files. Be specific so we don't ignore
+# legitimate JSON config (e.g. package.json, fixtures).
+*-credentials.json
+service-account*.json
+*-service-account.json
+*.pem
+*.key
+*.p12
+
+# ---- Cloud / deploy tooling ----
+# Local install of the Google Cloud SDK (~800MB) — never commit.
+gcp/
+google-cloud-sdk/
+# Cloud SQL Auth Proxy binary if downloaded into the repo.
+cloud-sql-proxy
+cloud_sql_proxy
+
+# ---- Editors / IDEs ----
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.pydevproject
+
+# ---- OS ----
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ---- Tooling-local config ----
+# Claude Code local project settings (machine-specific).
+.claude/
+
+# ---- Project-specific ----
+# Demo script — not part of the source deliverable.
+DEMO_SCRIPT.md

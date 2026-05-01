@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Boba Shop{% endblock %}</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Arial, sans-serif; background: #fdf6f0; color: #333; }
+    nav { background: #7c3aed; padding: 1rem 2rem; display: flex; gap: 2rem; align-items: center; }
+    nav a { color: white; text-decoration: none; font-weight: bold; }
+    nav a:hover { text-decoration: underline; }
+    nav .brand { font-size: 1.3rem; margin-right: auto; }
+    .container { max-width: 1100px; margin: 2rem auto; padding: 0 1rem; }
+    h1, h2 { margin-bottom: 1rem; color: #4c1d95; }
+    table { width: 100%; border-collapse: collapse; background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.1); }
+    th { background: #7c3aed; color: white; padding: 0.75rem 1rem; text-align: left; }
+    td { padding: 0.75rem 1rem; border-bottom: 1px solid #eee; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #f5f0ff; }
+    .btn { display: inline-block; padding: 0.5rem 1rem; border-radius: 6px; text-decoration: none; font-size: 0.9rem; cursor: pointer; border: none; font-family: inherit; }
+    .btn-primary { background: #7c3aed; color: white; }
+    .btn-primary:hover { background: #6d28d9; }
+    .btn-secondary { background: #e5e7eb; color: #374151; }
+    .btn-secondary:hover { background: #d1d5db; }
+    .btn-danger { background: #dc2626; color: white; }
+    .btn-danger:hover { background: #b91c1c; }
+    .btn-sm { padding: 0.3rem 0.6rem; font-size: 0.8rem; }
+    .card { background: white; border-radius: 8px; padding: 1.5rem; box-shadow: 0 1px 4px rgba(0,0,0,0.1); margin-bottom: 1.5rem; }
+    .form-group { margin-bottom: 1rem; }
+    label { display: block; font-weight: bold; margin-bottom: 0.3rem; font-size: 0.9rem; }
+    select, input[type="text"], input[type="email"], input[type="number"], input[type="date"] {
+      width: 100%; padding: 0.5rem; border: 1px solid #d1d5db; border-radius: 6px; font-size: 0.95rem;
+    }
+    .status-pending { color: #d97706; font-weight: bold; }
+    .status-completed { color: #059669; font-weight: bold; }
+    .status-cancelled { color: #dc2626; font-weight: bold; }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+    .stat-card { background: white; border-radius: 8px; padding: 1rem 1.5rem; box-shadow: 0 1px 4px rgba(0,0,0,0.1); text-align: center; }
+    .stat-value { font-size: 1.8rem; font-weight: bold; color: #7c3aed; }
+    .stat-label { font-size: 0.85rem; color: #6b7280; margin-top: 0.2rem; }
+    .drink-item { border: 1px solid #e5e7eb; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; background: #fafafa; }
+    .drink-item h4 { margin-bottom: 0.75rem; color: #4c1d95; }
+    .drink-row { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 0.75rem; align-items: start; }
+    .toppings-grid { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
+    .toppings-grid label { font-weight: normal; display: flex; align-items: center; gap: 0.3rem; }
+  </style>
+</head>
+<body>
+  <nav>
+    <span class="brand">Boba Shop</span>
+    <a href="{% url 'order_list' %}">Orders</a>
+    <a href="{% url 'report' %}">Report</a>
+  </nav>
+  <div class="container">
+    {% block content %}{% endblock %}
+  </div>
+</body>
+</html>
